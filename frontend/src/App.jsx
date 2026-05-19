@@ -10,14 +10,9 @@ const App = () => {
   return (
     <div>
       <Navbar />
-      <Dropdown />
-      {/* <Sidebar /> */}
+      {/* <Dropdown /> - Dropped because it's rendered inside Navbar */}
       <FooterBar />
-      <p>Current configuration mode: <strong>{theme}</strong></p>
-      <button  onClick={toggleTheme}>click here</button>
-
     </div>
-    
   )
 }
 

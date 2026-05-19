@@ -13,7 +13,7 @@ export const Sidebar = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className={`fixed top-0 left-0 h-screen w-2/3 backdrop-blur-lg border-r  z-50
+      className={`fixed top-0 left-0 h-screen w-2/3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-r border-slate-200 dark:border-slate-800 z-50
          ${isOpen ? "flex" : "lg:hidden"} flex-col p-5 transition-all duration-300`}
     >
       {/* Sidebar Showcase Bottom Banner Slot */}
@@ -39,7 +39,7 @@ export const Sidebar = ({ isOpen, onClose }) => {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(openIndex === id ? null : id)}
-                  className="w-full text-left py-2 px-3 font-bold rounded-lg flex flex-row justify-between items-center hover:text-[#60a5fa] active:bg-[#2563eb]/50 active:scale-98 transition-all duration-200"
+                  className="w-full text-left py-2 px-3 font-bold text-slate-800 dark:text-slate-200 rounded-lg flex flex-row justify-between items-center hover:text-[#60a5fa] dark:hover:text-[#60a5fa] active:bg-[#2563eb]/20 active:scale-98 transition-all duration-200"
                 >
                   {item.toUpperCase()}
                   <span>

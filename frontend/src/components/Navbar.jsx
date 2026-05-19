@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { NavUtils } from "../utils/navUtils";
-import { IoSearch } from "react-icons/io5";
+import { IoSearch, IoMoonOutline, IoSunnyOutline } from "react-icons/io5";
 import { HiOutlineBars3 } from "react-icons/hi2";
 import { Sidebar } from "./Sidebar";
 import { Dropdown } from "./ui/dropdown";
+import { useTheme } from "../theme/useTheme";
 const Navbar = () => {
   const [sidebar, setSidebar] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
+  const { theme, toggleTheme } = useTheme();
   const navIcons = NavUtils.navIcons;
   const ProfileIcon = navIcons.profile.icon;
 
@@ -28,7 +30,7 @@ const Navbar = () => {
 
           <a
             href="#"
-            className="text-3xl flex flex-row items-center justify-center tracking-tight"
+            className="text-3xl flex flex-row items-center justify-center tracking-tight pb-1"
           >
             <span className="text-[#60a5fa]">L</span>
             <span>ogo</span>
@@ -72,7 +74,7 @@ const Navbar = () => {
             title={navIcons.profile.name}
             onMouseEnter={() => setShowDropdown(true)}
             onMouseLeave={() => setShowDropdown(false)}
-            className="hidden sm:flex flex-col items-center justify-center cursor-pointer group relative"
+            className="hidden sm:flex flex-col items-center justify-center group relative"
           >
             <span className="text-sm group-hover:text-[#60a5fa] transition-colors duration-200">
               <ProfileIcon />
@@ -80,8 +82,23 @@ const Navbar = () => {
             <span className="text-[10px] font-medium tracking-wide mt-0.5">
               {navIcons.profile.name}
             </span>
+            
+            <Dropdown isOpen={showDropdown} />
           </div>
 
+          {/* Theme Toggle Button */}
+          <button
+            onClick={toggleTheme}
+            className="flex flex-col items-center justify-center cursor-pointer group focus:outline-none"
+            title="Toggle Theme"
+          >
+            <span className="text-sm group-hover:text-[#60a5fa] transition-colors duration-200">
+              {theme === "dark" ? <IoSunnyOutline /> : <IoMoonOutline />}
+            </span>
+            <span className="text-[10px] font-medium tracking-wide mt-0.5">
+              THEME
+            </span>
+          </button>
           {/* Wishlist & Bag Anchors */}
           {["wishlist", "bag"].map((key) => {
             const { icon: Icon, name } = navIcons[key];
@@ -90,7 +107,7 @@ const Navbar = () => {
                 href="#"
                 key={key}
                 title={name}
-                className={`${name === "wishlist" ? "sm:hidden" : "flex"}   flex-col items-center justify-center cursor-pointer group`}
+                className={`${key === "wishlist" ? "hidden sm:flex" : "flex"} flex-col items-center justify-center cursor-pointer group`}
               >
                 <span className="text-sm group-hover:text-[#60a5fa] transition-colors duration-200">
                   <Icon />
@@ -127,7 +144,6 @@ const Navbar = () => {
           onClick={() => setSidebar(false)}
         />
       )}
-      {showDropdown && <Dropdown />}
     </>
   );
 };
